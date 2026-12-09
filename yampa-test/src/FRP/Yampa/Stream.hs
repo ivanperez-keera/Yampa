@@ -91,7 +91,9 @@ sConcat (x1, xs1) dt (x2, xs2) = (x1, xs1 ++ ((dt, x2) : xs2))
 -- If two samples are separated by a time delta bigger than the given max DT,
 -- the former is replicated as many times as necessary.
 sRefine :: DTime -> SignalSampleStream a -> SignalSampleStream a
-sRefine maxDT (a, as) = (a, sRefineFutureStream maxDT a as)
+sRefine maxDT (a, as)
+    | maxDT > 0 = (a, sRefineFutureStream maxDT a as)
+    | otherwise = error $ "sRefine: Invalid maxDT " ++ show maxDT
   where
     sRefineFutureStream :: DTime
                         -> a

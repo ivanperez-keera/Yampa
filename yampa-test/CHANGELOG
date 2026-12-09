@@ -1,3 +1,7 @@
+2026-12-08 Ivan Perez <ivan.perez@keera.co.uk>
+    * Version bump (0.15.2) (#344).
+    * Validate input time delta in `FRP.Yampa.Stream.sRefine` (#343).
+
 2026-10-21 Ivan Perez <ivan.perez@keera.co.uk>
     * Version bump (0.15.1) (#338).
     * Bump upper version bound on `random` (#324).

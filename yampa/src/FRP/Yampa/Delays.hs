@@ -70,9 +70,10 @@ b0 `fby` sf = b0 --> sf >>> pre
 -- | Delay a signal by a fixed time 't', using the second parameter to fill in
 -- the initial 't' seconds.
 delay :: Time -> a -> SF a a
-delay q aInit | q < 0     = usrErr "Yampa" "delay" "Negative delay."
+delay q aInit | q >= 0    = SF {sfTF = tf0}
               | q == 0    = identity
-              | otherwise = SF {sfTF = tf0}
+              | q < 0     = usrErr "Yampa" "delay" "Negative delay."
+              | otherwise = usrErr "Yampa" "delay" "Delay is NaN."
   where
     tf0 a0 = (delayAux [] [(q, a0)] 0 aInit, aInit)
 
