@@ -1,3 +1,6 @@
+2026-12-08 Ivan Perez <ivan.perez@keera.co.uk>
+    * Handle `NaN` delays in `FRP.Yampa.Delays.delay` (#342).
+
 2026-10-21 Ivan Perez <ivan.perez@keera.co.uk>
     * Version bump (0.15.1) (#338).
     * Fix error in execution of `cabal update` in CI (#330).
